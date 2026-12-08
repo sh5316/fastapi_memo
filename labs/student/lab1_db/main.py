@@ -40,7 +40,7 @@ templates = Jinja2Templates(directory="templates")
 # ---------------------------------------------------------------
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "mysql+pymysql://hyundai:hyundai@localhost:3306/my_memo_app?charset=utf8mb4",
+    "mysql+pymysql://hyundai:mysql1234@localhost:3306/my_memo_app?charset=utf8mb4",
 )
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
@@ -58,7 +58,8 @@ class Memo(Base):
     __tablename__ = "memo"
     # ===== TODO: 이 부분을 완성하세요 (위 설명의 순서를 따라가세요) =====
     id = Column(Integer, primary_key=True, index=True)
-    # TODO: title(String 100), content(String 1000) 컬럼을 추가하세요
+    title = Column(String (100))
+    content = Column(String (1000))
 
 
 # ---------------------------------------------------------------
@@ -71,13 +72,17 @@ class Memo(Base):
 # ---------------------------------------------------------------
 class MemoCreate(BaseModel):
     # ===== TODO: 이 부분을 완성하세요 (위 설명의 순서를 따라가세요) =====
-    pass  # TODO: title: str, content: str
+    # TODO: title: str, content: str
+    title: str
+    content: str
+
 
 
 class MemoUpdate(BaseModel):
     # ===== TODO: 이 부분을 완성하세요 (위 설명의 순서를 따라가세요) =====
-    pass  # TODO: title: str | None = None, content: str | None = None
-
+    # TODO: title: str | None = None, content: str | None = None
+    title: str | None = None
+    content: str | None = None
 
 class MemoOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
